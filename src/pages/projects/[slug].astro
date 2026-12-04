@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Header from '../../components/Header.astro'
+import Footer from '../../components/Footer.astro'
+import { getVideoEmbedUrl } from '../../lib/video'
+
+export async function getStaticPaths () {
+  const projects = await getCollection('projects')
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project }
+  }))
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { project } = Astro.props
+const { Content } = await render(project)
+const bannerSrc = project.data.banner || project.data.image
+const embedUrl = project.data.video ? getVideoEmbedUrl(project.data.video) : null
+---
+
+<BaseLayout title={`${project.data.title} | Video Editor`} description={project.data.description}>
+  <Header />
+
+  <main class="pt-[73px] flex-1">
+    <article class="container mx-auto px-4 py-12 max-w-4xl">
+      <a
+        href="/#work"
+        class="inline-flex items-center text-accent-600 dark:text-accent-400 hover:text-accent-500 dark:hover:text-accent-300 mb-8 transition-colors"
+      >
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Back to work
+      </a>
+
+      {bannerSrc && (
+        <div class="mb-10 aspect-video overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
+          <img
+            src={bannerSrc}
+            alt=""
+            class="w-full h-full object-cover"
+          />
+        </div>
+      )}
+
+      <header class="mb-10">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl mb-4">
+          {project.data.title}
+        </h1>
+        <p class="text-xl text-zinc-600 dark:text-zinc-400 mb-6">
+          {project.data.description}
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-6">
+          {project.data.tags.map((tag) => (
+            <span class="px-3 py-1 text-sm bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-full">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <dl class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          {project.data.client && (
+            <div>
+              <dt class="inline font-medium text-zinc-900 dark:text-zinc-200">Client: </dt>
+              <dd class="inline">{project.data.client}</dd>
+            </div>
+          )}
+          {project.data.role && (
+            <div>
+              <dt class="inline font-medium text-zinc-900 dark:text-zinc-200">Role: </dt>
+              <dd class="inline">{project.data.role}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="inline font-medium text-zinc-900 dark:text-zinc-200">Date: </dt>
+            <dd class="inline">
+              {project.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+            </dd>
+          </div>
+        </dl>
+      </header>
+
+      {embedUrl && (
+        <div class="mb-12 aspect-video rounded-xl overflow-hidden bg-black shadow-lg">
+          <iframe
+            src={embedUrl}
+            title={`Video for ${project.data.title}`}
+            class="w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      )}
+
+      {!embedUrl && project.data.video && (
+        <p class="mb-12">
+          <a
+            href={project.data.video}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium"
+          >
+            Watch video
+          </a>
+        </p>
+      )}
+
+      <div class="project-body space-y-4 text-zinc-700 dark:text-zinc-300 leading-relaxed
+        [&_h2]:text-2xl [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-zinc-900 [&_h2]:dark:text-zinc-100
+        [&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-zinc-900 [&_h3]:dark:text-zinc-100
+        [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2
+        [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2
+        [&_a]:underline-offset-2">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

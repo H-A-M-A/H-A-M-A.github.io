@@ -1,0 +1,87 @@
+---
+import ThemeToggle from './ThemeToggle.astro'
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' }
+]
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800">
+  <nav class="container mx-auto px-4 py-4" aria-label="Primary">
+    <div class="flex items-center justify-between">
+      <a href="/" class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+        Video Editor
+      </a>
+
+      <div class="flex items-center gap-4 md:hidden">
+        <ThemeToggle />
+        <button
+          id="mobile-menu-button"
+          type="button"
+          class="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-expanded"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hidden md:flex md:items-center md:gap-8">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-zinc-700 dark:text-zinc-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors font-medium"
+          >
+            {item.label}
+          </a>
+        ))}
+        <ThemeToggle />
+      </div>
+    </div>
+
+    <div id="mobile-menu-expanded" class="hidden md:hidden mt-4 pb-4 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+      <div class="flex flex-col space-y-4">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-zinc-700 dark:text-zinc-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors font-medium"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const mobileMenuButton = document.getElementById('mobile-menu-button')
+  const mobileMenuExpanded = document.getElementById('mobile-menu-expanded')
+
+  mobileMenuButton?.addEventListener('click', () => {
+    const isHidden = mobileMenuExpanded?.classList.toggle('hidden')
+    mobileMenuButton.setAttribute('aria-expanded', String(!isHidden))
+  })
+
+  document.addEventListener('click', (event) => {
+    if (!mobileMenuExpanded || mobileMenuExpanded.classList.contains('hidden')) {
+      return
+    }
+    const target = event.target
+    if (!(target instanceof HTMLElement)) {
+      return
+    }
+    const clickedToggle = mobileMenuButton?.contains(target)
+    const clickedMenu = mobileMenuExpanded.contains(target)
+    if (!clickedToggle && !clickedMenu) {
+      mobileMenuExpanded.classList.add('hidden')
+      mobileMenuButton?.setAttribute('aria-expanded', 'false')
+    }
+  })
+</script>

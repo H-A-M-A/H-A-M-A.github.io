@@ -1,1 +1,115 @@
-# H-A-M-A.github.io
+# Video Editor Portfolio
+
+A lean portfolio site for a video editor, built with Astro and Tailwind CSS. Projects live as Markdown files in a Content Collection and deploy as a static site to GitHub Pages.
+
+Pattern inspired by [r66ff.github.io](https://github.com/r66ff/r66ff.github.io).
+
+## Tech stack
+
+- **[Astro](https://astro.build/) 7** — static site generation
+- **[Tailwind CSS](https://tailwindcss.com/) 4** — via `@tailwindcss/vite`
+- **Markdown** — Content Collections for project pages
+- **GitHub Pages** — CI deploy with Actions
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) **22.23+** (see `.nvmrc`)
+- npm (comes with Node.js)
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:4321](http://localhost:4321).
+
+```bash
+npm run build    # astro check && astro build → dist/
+npm run preview  # preview the production build
+```
+
+## Project structure
+
+```
+/
+├── .github/workflows/deploy.yml   # GitHub Pages deploy
+├── public/
+│   ├── .nojekyll
+│   └── favicon.svg
+├── src/
+│   ├── components/                # Header, Footer, ProjectCard, ThemeToggle
+│   ├── content/
+│   │   ├── pages/home.md          # Homepage copy (hero, about, contact)
+│   │   └── projects/              # Project markdown files
+│   ├── content.config.ts          # Collection schema (Astro 7)
+│   ├── layouts/BaseLayout.astro
+│   ├── lib/video.ts               # YouTube / Vimeo embed helper
+│   ├── pages/
+│   │   ├── index.astro
+│   │   └── projects/[slug].astro
+│   └── styles/global.css          # Tailwind 4 + @theme
+├── astro.config.mjs
+└── package.json
+```
+
+## Editing homepage copy
+
+Update [`src/content/pages/home.md`](src/content/pages/home.md):
+
+- **Frontmatter** — page title, hero heading/tagline/CTA, section headings, contact email
+- **Body** — About section (Markdown paragraphs)
+
+## Adding a project
+
+1. Create a Markdown file in `src/content/projects/`:
+
+```markdown
+---
+title: "Project Title"
+description: "Short description of the edit"
+tags: ["Commercial", "Premiere Pro"]
+date: 2025-06-01
+featured: true
+client: "Client Name"
+role: "Editor"
+video: "https://www.youtube.com/watch?v=..."
+image: "/img/thumbnail.jpg"
+banner: "/img/banner.jpg"
+---
+
+## Project overview
+
+Your write-up in Markdown...
+```
+
+2. Put images under `public/img/` (create the folder as needed).
+3. The project appears on the homepage and at `/projects/<filename>`.
+
+### Frontmatter
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `title` | string | Yes | Project title |
+| `description` | string | Yes | Short summary |
+| `tags` | string[] | Yes | Genre / tool tags |
+| `date` | date | Yes | `YYYY-MM-DD` |
+| `featured` | boolean | No | Default `false` |
+| `client` | string | No | Client name |
+| `role` | string | No | Your role on the piece |
+| `video` | URL | No | YouTube or Vimeo watch URL |
+| `image` | string | No | Card thumbnail path |
+| `banner` | string | No | Detail page banner path |
+
+## Deployment (GitHub Pages)
+
+1. Push to `main`.
+2. In the repo: **Settings → Pages → Source → GitHub Actions**.
+3. The workflow in `.github/workflows/deploy.yml` builds with Node 22 and publishes `dist/`.
+
+Site URL: `https://h-a-m-a.github.io`
+
+## License
+
+Content and branding are yours to replace. Scaffold code may be reused freely for this portfolio.
