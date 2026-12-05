@@ -11,7 +11,7 @@ video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
 ## Project overview
 
-Placeholder project for the portfolio scaffold. Replace this markdown file with a real edit: update the frontmatter, swap the video URL, and write the story of the piece.
+Test Placeholder project for the portfolio scaffold. Replace this markdown file with a real edit: update the frontmatter, swap the video URL, and write the story of the piece.
 
 ## Approach
 
