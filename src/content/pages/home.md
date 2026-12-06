@@ -1,8 +1,8 @@
 ---
-title: "Video Editor | Portfolio"
-description: "Video editor portfolio — selected work, process, and contact."
-heroHeading: "Video Editor"
-heroTagline: "Test Storytelling through pacing, picture, and sound — commercials, narrative, and social."
+title: "Post-Production Specialist | Portfolio"
+description: "Post-Production Specialist portfolio — selected work, process, and contact."
+heroHeading: "Post-Production Specialist"
+heroTagline: "Storytelling through pacing, picture, and sound — commercials, narrative, and social."
 heroCtaLabel: "View work"
 heroCtaHref: "#work"
 workHeading: "Selected work"
@@ -12,6 +12,4 @@ contactBlurb: "Open to collaborations and freelance edits. Update the email belo
 contactEmail: "hello@example.com"
 ---
 
-Test Here: Placeholder bio for a video editor. Replace this copy with your background, specialties (commercial, documentary, music video), and the tools you love — Premiere Pro, DaVinci Resolve, After Effects, and more.
-
-This site is built so you can add projects as Markdown files and ship a fast, static portfolio to GitHub Pages.
+Post-production specialist with experience in editing, color grading, and audio mixing, working in DaVinci Resolve. Skilled at shaping raw footage into clear content that tells a story and holds attention. As Co-Founder of Taksu Boards, I edit and grade the brand’s video content, backed by practical knowledge of camera systems, lighting, and audio capture. Bilingual (English/Spanish)
