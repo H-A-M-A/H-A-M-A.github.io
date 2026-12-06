@@ -1,0 +1,104 @@
+---
+import { buildHeroSources } from '../lib/cloudinary'
+
+interface Props {
+  heading: string
+  tagline: string
+  ctaLabel: string
+  ctaHref: string
+  publicId: string
+  version?: string
+  alt: string
+}
+
+const { heading, tagline, ctaLabel, ctaHref, publicId, version, alt } = Astro.props
+const image = buildHeroSources(publicId, version)
+
+const ctaClass =
+  'inline-block px-8 py-3 bg-accent-500 hover:bg-accent-400 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400'
+---
+
+<section id="intro" class="bg-white dark:bg-zinc-950">
+  <div class="container mx-auto px-4 py-12 md:py-16 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-5xl md:text-6xl lg:text-7xl mb-6 text-zinc-900 dark:text-zinc-50">
+        {heading}
+      </h1>
+      <p class="text-xl md:text-2xl text-zinc-700 dark:text-zinc-300 mb-8">
+        {tagline}
+      </p>
+      <a href={ctaHref} class={ctaClass}>
+        {ctaLabel}
+      </a>
+    </div>
+  </div>
+
+  <div class="relative w-full bg-zinc-900" data-hero-pan-root>
+    <div
+      data-hero-pan-viewport
+      class="overflow-hidden select-none h-[90dvh] md:h-auto cursor-grab active:cursor-grabbing md:cursor-default max-md:[touch-action:none]"
+      role="region"
+      aria-label="Pan header image horizontally"
+    >
+      <div data-hero-pan-track class="flex h-full w-max min-w-full md:block md:w-full md:h-auto">
+        <picture class="block h-full w-max max-w-none md:w-full md:h-auto">
+          <source
+            type="image/webp"
+            srcset={image.webpSrcSet}
+            sizes="(max-width: 767px) 250vw, 100vw"
+          />
+          <source
+            type="image/jpeg"
+            srcset={image.jpgSrcSet}
+            sizes="(max-width: 767px) 250vw, 100vw"
+          />
+          <img
+            src={image.fallbackUrl}
+            alt={alt}
+            width="1920"
+            height="907"
+            class="block h-full w-auto max-w-none pointer-events-none select-none md:h-auto md:w-full"
+            draggable="false"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+    </div>
+
+    <div
+      data-hero-pan-hint
+      class="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 flex flex-col items-center gap-1 text-white/90 transition-opacity duration-500 md:hidden"
+      aria-hidden="true"
+    >
+      <span class="hero-pan-hint-nudge rounded-full bg-zinc-950/50 p-2 backdrop-blur-sm shadow-lg">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </span>
+      <span class="text-xs font-medium tracking-wide uppercase drop-shadow-md">Drag</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero-pan.ts'
+</script>
+
+<style>
+  @keyframes hero-pan-hint-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-pan-hint-nudge {
+      animation: hero-pan-hint-nudge 1.4s ease-in-out infinite;
+    }
+  }
+</style>

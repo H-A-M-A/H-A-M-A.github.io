@@ -58,8 +58,13 @@ npm run preview  # preview the production build
 
 Update [`src/content/pages/home.md`](src/content/pages/home.md):
 
-- **Frontmatter** — page title, hero heading/tagline/CTA, section headings, contact email
+- **Frontmatter** — page title, hero heading/tagline/CTA, Cloudinary `heroImagePublicId` / `heroImageVersion` / `heroImageAlt`, section headings, contact email
 - **Body** — About section (Markdown paragraphs)
+
+Hero images are delivered via Cloudinary (`f_auto`, `q_auto`, responsive `srcset`) using **signed URLs** generated at build time. With Strict transformations enabled, unsigned transform URLs return `401` unless the browser `Referer` matches an allowed domain (often missing locally or with privacy tools).
+
+1. Copy [`.env.example`](.env.example) to `.env` and set `CLOUDINARY_API_SECRET` (Cloudinary Dashboard → Settings → API Keys).
+2. For GitHub Pages deploys, add a repository secret named `CLOUDINARY_API_SECRET` (Settings → Secrets and variables → Actions). The [deploy workflow](.github/workflows/deploy.yml) passes it into `npm run build`.
 
 ## Adding a project
 
