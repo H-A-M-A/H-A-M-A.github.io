@@ -36,11 +36,11 @@ const ctaClass =
   <div class="relative w-full bg-zinc-900" data-hero-pan-root>
     <div
       data-hero-pan-viewport
-      class="overflow-hidden select-none h-[90dvh] md:h-auto cursor-grab active:cursor-grabbing md:cursor-default max-md:[touch-action:none]"
+      class="overflow-hidden select-none max-md:h-[90vh] max-md:h-[90svh] md:h-auto cursor-grab active:cursor-grabbing md:cursor-default max-md:[touch-action:pan-y]"
       role="region"
       aria-label="Pan header image horizontally"
     >
-      <div data-hero-pan-track class="flex h-full w-max min-w-full md:block md:w-full md:h-auto">
+      <div data-hero-pan-track class="flex h-full w-max min-w-full max-md:pointer-events-none md:block md:w-full md:h-auto">
         <picture class="block h-full w-max max-w-none md:w-full md:h-auto">
           <source
             type="image/webp"
@@ -99,6 +99,12 @@ const ctaClass =
   @media (prefers-reduced-motion: no-preference) {
     .hero-pan-hint-nudge {
       animation: hero-pan-hint-nudge 1.4s ease-in-out infinite;
+    }
+  }
+
+  @media (max-width: 767px) {
+    [data-hero-pan-track].hero-pan-dragging {
+      will-change: transform;
     }
   }
 </style>
