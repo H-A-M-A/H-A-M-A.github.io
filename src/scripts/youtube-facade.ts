@@ -1,7 +1,44 @@
 /**
  * Click-to-play YouTube facade.
  * Swaps a thumbnail + play button for an autoplaying iframe on user intent.
+ * Advances through thumbnail fallbacks when a preferred size 404s.
  */
+
+function parseThumbnailFallbacks (raw: string | undefined): string[] {
+  if (!raw) return []
+  try {
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed)
+      ? parsed.filter((entry): entry is string => typeof entry === 'string')
+      : []
+  } catch {
+    return []
+  }
+}
+
+function initThumbnailFallbacks (img: HTMLImageElement): void {
+  const fallbacks = parseThumbnailFallbacks(img.dataset.thumbnailFallbacks)
+  if (fallbacks.length === 0) return
+
+  let index = 0
+
+  const onError = (): void => {
+    if (index >= fallbacks.length) {
+      img.removeEventListener('error', onError)
+      return
+    }
+    const next = fallbacks[index]
+    index += 1
+    img.src = next
+  }
+
+  img.addEventListener('error', onError)
+
+  // Cached 404s may not re-fire error after the listener is attached.
+  if (img.complete && img.naturalWidth === 0) {
+    onError()
+  }
+}
 
 function activateFacade (root: HTMLElement): void {
   if (root.dataset.playing === 'true') return
@@ -36,6 +73,9 @@ function activateFacade (root: HTMLElement): void {
 function initYouTubeFacade (root: HTMLElement): void {
   if (root.dataset.youtubeFacadeInitialized === 'true') return
   root.dataset.youtubeFacadeInitialized = 'true'
+
+  const thumb = root.querySelector<HTMLImageElement>('[data-youtube-facade-thumb]')
+  if (thumb) initThumbnailFallbacks(thumb)
 
   const trigger = root.querySelector<HTMLElement>('[data-youtube-facade-trigger]')
   if (!trigger) return

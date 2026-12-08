@@ -1,5 +1,11 @@
 ---
 import GradeCompare from './GradeCompare.astro'
+import CloudinaryPicture from './CloudinaryPicture.astro'
+import {
+  cardDeliveryForLayout,
+  CLOUDINARY_QUALITY_DEFAULT,
+  type CloudinaryQuality
+} from '../lib/cloudinary'
 
 interface Props {
   title: string
@@ -11,6 +17,7 @@ interface Props {
   ungradedImage?: string
   cardLayout?: 'vertical' | 'horizontal'
   fetchPriority?: 'high' | 'low' | 'auto'
+  imageQuality?: CloudinaryQuality
 }
 
 const {
@@ -22,12 +29,16 @@ const {
   gradedImage,
   ungradedImage,
   cardLayout = 'vertical',
-  fetchPriority = 'auto'
+  fetchPriority = 'auto',
+  imageQuality = CLOUDINARY_QUALITY_DEFAULT
 } = Astro.props
 
 const compareSrcs = gradedImage && ungradedImage
   ? { graded: gradedImage, ungraded: ungradedImage }
   : null
+
+const { widths, sizes, fallbackWidth } = cardDeliveryForLayout(cardLayout)
+const loading = fetchPriority === 'high' ? 'eager' : 'lazy'
 ---
 
 <article class="h-full flex flex-col bg-white dark:bg-zinc-900 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-zinc-200 dark:border-zinc-800">
@@ -40,18 +51,23 @@ const compareSrcs = gradedImage && ungradedImage
           alt={title}
           layout={cardLayout}
           fetchPriority={fetchPriority}
+          quality={imageQuality}
         />
       )
       : (
         <div class="aspect-video overflow-hidden">
           {image
             ? (
-              <img
+              <CloudinaryPicture
                 src={image}
                 alt=""
-                class="w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
+                widths={widths}
+                sizes={sizes}
+                quality={imageQuality}
+                fallbackWidth={fallbackWidth}
+                class="block h-full w-full"
+                loading={loading}
+                fetchpriority={fetchPriority}
               />
             )
             : (

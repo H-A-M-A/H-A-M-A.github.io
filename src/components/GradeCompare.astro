@@ -1,18 +1,50 @@
 ---
+import CloudinaryPicture from './CloudinaryPicture.astro'
+import {
+  cardDeliveryForLayout,
+  CLOUDINARY_QUALITY_DEFAULT,
+  type CloudinaryQuality
+} from '../lib/cloudinary'
+
 interface Props {
   gradedSrc: string
   ungradedSrc: string
   alt: string
   layout: 'vertical' | 'horizontal'
   fetchPriority?: 'high' | 'low' | 'auto'
+  quality?: CloudinaryQuality
 }
 
-const { gradedSrc, ungradedSrc, alt, layout, fetchPriority = 'auto' } = Astro.props
+const {
+  gradedSrc,
+  ungradedSrc,
+  alt,
+  layout,
+  fetchPriority = 'auto',
+  quality = CLOUDINARY_QUALITY_DEFAULT
+} = Astro.props
+
 const isVertical = layout === 'vertical'
 const aspectClass = isVertical ? 'aspect-[8.95/16]' : 'aspect-video'
-const loading = fetchPriority === 'high' ? 'eager' : 'lazy'
+const loading: 'eager' | 'lazy' = fetchPriority === 'high' ? 'eager' : 'lazy'
 const width = isVertical ? 895 : 1600
 const height = isVertical ? 1600 : 900
+const { widths, sizes, fallbackWidth } = cardDeliveryForLayout(layout)
+const layerClass = 'absolute inset-0 block h-full w-full pointer-events-none'
+const imgClass = 'h-full w-full object-cover pointer-events-none'
+
+const shared = {
+  widths,
+  sizes,
+  quality,
+  fallbackWidth,
+  class: layerClass,
+  loading,
+  fetchpriority: fetchPriority,
+  width,
+  height,
+  draggable: false as const
+}
 ---
 
 <div
@@ -25,28 +57,18 @@ const height = isVertical ? 1600 : 900
   role="group"
   aria-label="Compare ungraded and color-graded still. Drag the diagonal split to reveal either image."
 >
-  <img
+  <CloudinaryPicture
+    {...shared}
     src={ungradedSrc}
     alt={alt}
-    class="absolute inset-0 h-full w-full object-cover pointer-events-none"
-    draggable="false"
-    decoding="async"
-    loading={loading}
-    fetchpriority={fetchPriority}
-    width={width}
-    height={height}
+    imgClass={imgClass}
   />
-  <img
+  <CloudinaryPicture
+    {...shared}
     src={gradedSrc}
     alt=""
-    class="grade-compare-graded absolute inset-0 h-full w-full object-cover pointer-events-none"
-    draggable="false"
-    decoding="async"
-    loading={loading}
-    fetchpriority={fetchPriority}
-    width={width}
-    height={height}
-    aria-hidden="true"
+    imgClass={`${imgClass} grade-compare-graded`}
+    ariaHidden
   />
   <div
     data-grade-compare-handle
@@ -80,7 +102,8 @@ const height = isVertical ? 1600 : 900
     contain: layout style paint;
   }
 
-  .grade-compare-graded {
+  /* Class lives on CloudinaryPicture's <img>; pierce scoped styles. */
+  .grade-compare :global(.grade-compare-graded) {
     /* Graded on the upper-left side of a 45° diagonal; ungraded shows through on the bottom-right. */
     -webkit-mask-image: linear-gradient(
       135deg,
@@ -107,7 +130,7 @@ const height = isVertical ? 1600 : 900
       translate(-50%, -50%) rotate(-45deg);
   }
 
-  .grade-compare.is-dragging .grade-compare-graded {
+  .grade-compare.is-dragging :global(.grade-compare-graded) {
     will-change: mask-image, -webkit-mask-image;
   }
 

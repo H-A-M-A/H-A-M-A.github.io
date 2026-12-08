@@ -61,10 +61,12 @@ Update [`src/content/pages/home.md`](src/content/pages/home.md):
 - **Frontmatter** — page title, hero heading/tagline/CTA, Cloudinary `heroImagePublicId` / `heroImageVersion` / `heroImageAlt`, section headings, contact email, resume link
 - **Body** — About section (Markdown paragraphs)
 
-Hero images are delivered via Cloudinary (`f_auto`, `q_auto`, responsive `srcset`) using **signed URLs** generated at build time. With Strict transformations enabled, unsigned transform URLs return `401` unless the browser `Referer` matches an allowed domain (often missing locally or with privacy tools).
+Cloudinary images (hero, homepage work cards, and project banners) are delivered with **signed URLs** generated at build time: explicit `f_webp` / `f_jpg` (not `f_auto`, which can resolve to AVIF and break strict-mode signing), responsive `srcset`, and quality tuned by surface — **`q_auto:best`** on the homepage, **`q_auto`** on project detail banners. With Strict transformations enabled, unsigned transform URLs return `401` unless the browser `Referer` matches an allowed domain (often missing locally or with privacy tools).
 
 1. Copy [`.env.example`](.env.example) to `.env` and set `CLOUDINARY_API_SECRET` (Cloudinary Dashboard → Settings → API Keys).
 2. For GitHub Pages deploys, add a repository secret named `CLOUDINARY_API_SECRET` (Settings → Secrets and variables → Actions). The [deploy workflow](.github/workflows/deploy.yml) passes it into `npm run build`.
+
+Project frontmatter may keep absolute Cloudinary delivery URLs; the build parses `publicId` / version and rewrites them into optimized signed transforms.
 
 ## Adding a project
 
@@ -108,7 +110,7 @@ Your write-up in Markdown...
 | `image` | string | No | Card thumbnail path |
 | `banner` | string | No | Detail page banner path (skipped when `video` is set; YouTube click-to-play facade is used instead) |
 
-Project detail pages load a YouTube **thumbnail + play button** first; the iframe mounts only after the visitor clicks play (with `autoplay` + `playsinline` for mobile).
+Project detail pages load a YouTube **thumbnail + play button** first; the iframe mounts only after the visitor clicks play (with `autoplay` + `playsinline` for mobile). Facades prefer the official custom thumb (`maxresdefault.jpg`) with a fallback chain (`hq720` → `oar2` for portrait → `sd`/`hq`).
 
 ## Deployment (GitHub Pages)
 

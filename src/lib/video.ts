@@ -39,16 +39,64 @@ export function getYouTubeVideoId (url: string): string | null {
   }
 }
 
+function youtubeThumb (id: string, file: string): string {
+  return `https://i.ytimg.com/vi/${id}/${file}`
+}
+
+/** Official custom thumb first; portrait adds oar2 before low-res always-on fallbacks. */
+const LANDSCAPE_THUMB_FILES = [
+  'maxresdefault.jpg',
+  'hq720.jpg',
+  'sddefault.jpg',
+  'hqdefault.jpg'
+] as const
+
+const PORTRAIT_THUMB_FILES = [
+  'maxresdefault.jpg',
+  'hq720.jpg',
+  'oar2.jpg',
+  'sddefault.jpg',
+  'hqdefault.jpg'
+] as const
+
+export function getYouTubePortraitThumbnailUrls (id: string): string[] {
+  return PORTRAIT_THUMB_FILES.map((file) => youtubeThumb(id, file))
+}
+
+export function getYouTubeLandscapeThumbnailUrls (id: string): string[] {
+  return LANDSCAPE_THUMB_FILES.map((file) => youtubeThumb(id, file))
+}
+
+export function getYouTubeThumbnailUrls (
+  id: string,
+  layout: 'landscape' | 'portrait'
+): string[] {
+  return layout === 'portrait'
+    ? getYouTubePortraitThumbnailUrls(id)
+    : getYouTubeLandscapeThumbnailUrls(id)
+}
+
+export function getYouTubeThumbnailDimensions (
+  layout: 'landscape' | 'portrait'
+): { width: number, height: number } {
+  return layout === 'portrait'
+    ? { width: 1080, height: 1920 }
+    : { width: 1280, height: 720 }
+}
+
 /**
  * Build a YouTube thumbnail URL for a video ID.
- * Prefer `hq` for Shorts; `max` for landscape.
+ * Prefer official maxres; use `hq` only when explicitly requested.
  */
 export function getYouTubeThumbnailUrl (
   id: string,
-  quality: 'hq' | 'max' = 'hq'
+  quality: 'hq' | 'max' | 'portrait' = 'hq'
 ): string {
-  const file = quality === 'max' ? 'maxresdefault.jpg' : 'hqdefault.jpg'
-  return `https://i.ytimg.com/vi/${id}/${file}`
+  if (quality === 'hq') return youtubeThumb(id, 'hqdefault.jpg')
+  return getYouTubeThumbnailUrls(
+    id,
+    quality === 'portrait' ? 'portrait' : 'landscape'
+  )[0]
 }
 
 function withEmbedParams (base: string, options?: VideoEmbedOptions): string {

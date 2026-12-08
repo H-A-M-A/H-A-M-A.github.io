@@ -1,0 +1,83 @@
+---
+import {
+  buildScaledSourcesFromUrl,
+  CLOUDINARY_QUALITY_DEFAULT,
+  type CloudinaryQuality
+} from '../lib/cloudinary'
+
+interface Props {
+  src: string
+  alt: string
+  widths: readonly number[]
+  sizes: string
+  quality?: CloudinaryQuality
+  fallbackWidth?: number
+  class?: string
+  imgClass?: string
+  loading?: 'eager' | 'lazy'
+  fetchpriority?: 'high' | 'low' | 'auto'
+  decoding?: 'async' | 'auto' | 'sync'
+  width?: number
+  height?: number
+  draggable?: boolean
+  ariaHidden?: boolean
+}
+
+const {
+  src,
+  alt,
+  widths,
+  sizes,
+  quality = CLOUDINARY_QUALITY_DEFAULT,
+  fallbackWidth,
+  class: className,
+  imgClass = 'h-full w-full object-cover',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  decoding = 'async',
+  width,
+  height,
+  draggable,
+  ariaHidden
+} = Astro.props
+
+const sources = buildScaledSourcesFromUrl(src, widths, quality, fallbackWidth)
+const imgSrc = sources?.fallbackUrl ?? src
+const ariaHiddenAttr = ariaHidden ? 'true' as const : undefined
+// Passthrough path needs both layout (class) and object-fit (imgClass).
+const passthroughClass = [className, imgClass].filter(Boolean).join(' ')
+---
+
+{sources
+  ? (
+    <picture class={className}>
+      <source type="image/webp" srcset={sources.webpSrcSet} sizes={sizes} />
+      <source type="image/jpeg" srcset={sources.jpgSrcSet} sizes={sizes} />
+      <img
+        src={imgSrc}
+        alt={alt}
+        class={imgClass}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding={decoding}
+        width={width}
+        height={height}
+        draggable={draggable}
+        aria-hidden={ariaHiddenAttr}
+      />
+    </picture>
+  )
+  : (
+    <img
+      src={imgSrc}
+      alt={alt}
+      class={passthroughClass}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={decoding}
+      width={width}
+      height={height}
+      draggable={draggable}
+      aria-hidden={ariaHiddenAttr}
+    />
+  )}

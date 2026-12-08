@@ -5,6 +5,7 @@ import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import ProjectCard from '../components/ProjectCard.astro'
 import HeroSection from '../components/HeroSection.astro'
+import { CLOUDINARY_QUALITY_HOMEPAGE } from '../lib/cloudinary'
 
 const home = await getEntry('pages', 'home')
 if (!home) {
@@ -67,6 +68,7 @@ const workProjects = allProjects
                 ungradedImage={project.data.ungradedImage}
                 cardLayout={project.data.cardLayout ?? 'vertical'}
                 fetchPriority={index === 0 ? 'high' : 'auto'}
+                imageQuality={CLOUDINARY_QUALITY_HOMEPAGE}
               />
             </div>
           ))}

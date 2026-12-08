@@ -1,7 +1,8 @@
 ---
 import {
   getVideoEmbedUrl,
-  getYouTubeThumbnailUrl,
+  getYouTubeThumbnailDimensions,
+  getYouTubeThumbnailUrls,
   getYouTubeVideoId,
   isYouTubeShortsUrl
 } from '../lib/video'
@@ -19,9 +20,12 @@ const embedUrl = getVideoEmbedUrl(url, { autoplay: true, rel: false })
 const resolvedLayout = layout
   ?? (isYouTubeShortsUrl(url) ? 'portrait' : 'landscape')
 const isPortrait = resolvedLayout === 'portrait'
-const thumbnailUrl = videoId
-  ? getYouTubeThumbnailUrl(videoId, isPortrait ? 'hq' : 'max')
-  : null
+const thumbnailUrls = videoId
+  ? getYouTubeThumbnailUrls(videoId, resolvedLayout)
+  : []
+const thumbnailUrl = thumbnailUrls[0] ?? null
+const { width: thumbWidth, height: thumbHeight } =
+  getYouTubeThumbnailDimensions(resolvedLayout)
 
 if (!videoId || !embedUrl || !thumbnailUrl) {
   throw new Error(`YouTubeFacade requires a valid YouTube URL (got: ${url})`)
@@ -29,6 +33,7 @@ if (!videoId || !embedUrl || !thumbnailUrl) {
 
 const aspectClass = isPortrait ? 'aspect-[9/16]' : 'aspect-video'
 const shellClass = isPortrait ? 'max-w-sm mx-auto w-full' : 'w-full'
+const fallbacksJson = JSON.stringify(thumbnailUrls.slice(1))
 ---
 
 <div
@@ -56,8 +61,10 @@ const shellClass = isPortrait ? 'max-w-sm mx-auto w-full' : 'w-full'
         class="absolute inset-0 h-full w-full object-cover"
         loading="lazy"
         decoding="async"
-        width={isPortrait ? 720 : 1280}
-        height={isPortrait ? 1280 : 720}
+        width={thumbWidth}
+        height={thumbHeight}
+        data-youtube-facade-thumb
+        data-thumbnail-fallbacks={fallbacksJson}
       />
       <span
         class="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-zinc-950/70 text-white shadow-lg ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"

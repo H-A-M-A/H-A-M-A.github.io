@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   getVideoEmbedUrl,
+  getYouTubeLandscapeThumbnailUrls,
+  getYouTubePortraitThumbnailUrls,
+  getYouTubeThumbnailDimensions,
   getYouTubeThumbnailUrl,
+  getYouTubeThumbnailUrls,
   getYouTubeVideoId,
   isYouTubeShortsUrl
 } from './video'
@@ -81,6 +85,55 @@ describe('getYouTubeThumbnailUrl', () => {
     expect(getYouTubeThumbnailUrl('abc123', 'max')).toBe(
       'https://i.ytimg.com/vi/abc123/maxresdefault.jpg'
     )
+  })
+
+  it('returns maxres for portrait (official custom thumb)', () => {
+    expect(getYouTubeThumbnailUrl('abc123', 'portrait')).toBe(
+      'https://i.ytimg.com/vi/abc123/maxresdefault.jpg'
+    )
+  })
+})
+
+describe('getYouTubePortraitThumbnailUrls', () => {
+  it('prefers official maxres before vertical auto-frames', () => {
+    const urls = getYouTubePortraitThumbnailUrls('abc123')
+    expect(urls[0]).toBe('https://i.ytimg.com/vi/abc123/maxresdefault.jpg')
+    expect(urls[1]).toBe('https://i.ytimg.com/vi/abc123/hq720.jpg')
+    expect(urls).toContain('https://i.ytimg.com/vi/abc123/oar2.jpg')
+    expect(urls.at(-1)).toBe('https://i.ytimg.com/vi/abc123/hqdefault.jpg')
+  })
+})
+
+describe('getYouTubeLandscapeThumbnailUrls', () => {
+  it('starts with maxresdefault', () => {
+    const urls = getYouTubeLandscapeThumbnailUrls('abc123')
+    expect(urls[0]).toBe('https://i.ytimg.com/vi/abc123/maxresdefault.jpg')
+    expect(urls).toContain('https://i.ytimg.com/vi/abc123/hq720.jpg')
+    expect(urls.at(-1)).toBe('https://i.ytimg.com/vi/abc123/hqdefault.jpg')
+  })
+})
+
+describe('getYouTubeThumbnailUrls', () => {
+  it('selects portrait or landscape lists by layout', () => {
+    expect(getYouTubeThumbnailUrls('abc123', 'portrait')[0]).toContain(
+      'maxresdefault.jpg'
+    )
+    expect(getYouTubeThumbnailUrls('abc123', 'landscape')[0]).toContain(
+      'maxresdefault.jpg'
+    )
+  })
+})
+
+describe('getYouTubeThumbnailDimensions', () => {
+  it('returns 9:16 for portrait and 16:9 for landscape', () => {
+    expect(getYouTubeThumbnailDimensions('portrait')).toEqual({
+      width: 1080,
+      height: 1920
+    })
+    expect(getYouTubeThumbnailDimensions('landscape')).toEqual({
+      width: 1280,
+      height: 720
+    })
   })
 })
 
