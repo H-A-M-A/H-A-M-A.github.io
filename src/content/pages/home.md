@@ -1,18 +1,22 @@
 ---
-title: "Post-Production Specialist | Portfolio"
+title: "Hany Mansour | Post-Production Specialist | Portfolio"
 description: "Post-Production Specialist portfolio — selected work, process, and contact."
 heroHeading: "Post-Production Specialist"
-heroTagline: "Storytelling through pacing, picture, and sound — commercials, narrative, and social."
+heroTagline: "Visual storytelling through editing, color, and sound."
 heroCtaLabel: "View work"
 heroCtaHref: "#work"
 heroImagePublicId: "hama/hama-header-image_tm3pwz"
 heroImageVersion: "1796538323"
-heroImageAlt: "Post-production workspace with editing timeline and color grading tools"
+heroImageAlt: "Post-production process represented in 4 stages of video color grading."
 workHeading: "Selected work"
 aboutHeading: "About"
 contactHeading: "Contact"
-contactBlurb: "Open to collaborations and freelance edits. Update the email below with a real address."
-contactEmail: "hello@example.com"
+contactBlurb: "Open to collaborations and freelance edits."
+contactEmail: "cubamaxx@gmail.com"
 ---
 
-Post-production specialist with experience in editing, color grading, and audio mixing, working in DaVinci Resolve. Skilled at shaping raw footage into clear content that tells a story and holds attention. As Co-Founder of Taksu Boards, I edit and grade the brand’s video content, backed by practical knowledge of camera systems, lighting, and audio capture. Bilingual (English/Spanish)
+Post-production specialist with experience in editing, color grading, and audio mixing, working in DaVinci Resolve. Skilled at shaping raw footage into visual stories that hold attention. 
+
+As Co-Founder of <a href="https://taksuboards.com/" target="_blank" rel="noopener noreferrer">Taksu Boards</a>, I edit and grade the brand’s video content, backed by practical knowledge of camera systems, lighting, and audio capture. 
+
+Bilingual (English/Spanish).

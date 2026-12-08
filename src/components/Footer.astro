@@ -1,26 +1,32 @@
 ---
+import { getEntry } from 'astro:content'
+
 const year = new Date().getFullYear()
+const home = await getEntry('pages', 'home')
+const contactEmail = home?.data.contactEmail
 ---
 
 <footer class="mt-auto bg-zinc-900 dark:bg-zinc-950 text-zinc-100 border-t border-zinc-800">
   <div class="container mx-auto px-4 py-12">
     <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm">
+      {contactEmail && (
+        <a
+          href={`mailto:${contactEmail}`}
+          class="text-zinc-200 hover:text-accent-400 transition-colors"
+        >
+          Email
+        </a>
+      )}
       <a
-        href="mailto:hello@example.com"
-        class="text-zinc-200 hover:text-accent-400 transition-colors"
-      >
-        Email
-      </a>
-      <a
-        href="https://vimeo.com"
+        href="https://www.youtube.com/@TaksuBoards"
         target="_blank"
         rel="noopener noreferrer"
         class="text-zinc-200 hover:text-accent-400 transition-colors"
       >
-        Vimeo
+        YouTube
       </a>
       <a
-        href="https://www.instagram.com"
+        href="https://www.instagram.com/taksuboards/"
         target="_blank"
         rel="noopener noreferrer"
         class="text-zinc-200 hover:text-accent-400 transition-colors"
@@ -29,7 +35,7 @@ const year = new Date().getFullYear()
       </a>
     </div>
     <p class="text-center text-sm text-zinc-400">
-      &copy; {year} Video Editor. All rights reserved.
+      &copy; {year} Hany Mansour | Post-production specialist. All rights reserved.
     </p>
   </div>
 </footer>

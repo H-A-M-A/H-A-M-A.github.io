@@ -1,4 +1,4 @@
-# Video Editor Portfolio
+# Post-production specialist portfolio
 
 A lean portfolio site for a video editor, built with Astro and Tailwind CSS. Projects live as Markdown files in a Content Collection and deploy as a static site to GitHub Pages.
 
