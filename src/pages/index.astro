@@ -30,7 +30,9 @@ const {
 } = home.data
 
 const allProjects = await getCollection('projects')
-const sortedProjects = allProjects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const workProjects = allProjects
+  .filter((project) => project.data.gradedImage && project.data.ungradedImage)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 ---
 
 <BaseLayout title={title} description={description} preconnectCloudinary>
@@ -50,15 +52,21 @@ const sortedProjects = allProjects.sort((a, b) => b.data.date.valueOf() - a.data
     <section id="work" class="py-20 bg-white dark:bg-zinc-950">
       <div class="container mx-auto px-4">
         <h2 class="text-3xl md:text-4xl text-center mb-12">{workHeading}</h2>
-        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-          {sortedProjects.map((project) => (
-            <ProjectCard
-              title={project.data.title}
-              description={project.data.description}
-              tags={project.data.tags}
-              id={project.id}
-              image={project.data.image}
-            />
+        <div class="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-6xl mx-auto">
+          {workProjects.map((project, index) => (
+            <div class:list={[project.data.cardLayout === 'horizontal' && 'md:col-span-2']}>
+              <ProjectCard
+                title={project.data.title}
+                description={project.data.description}
+                tags={project.data.tags}
+                id={project.id}
+                image={project.data.image}
+                gradedImage={project.data.gradedImage}
+                ungradedImage={project.data.ungradedImage}
+                cardLayout={project.data.cardLayout ?? 'vertical'}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -93,3 +101,7 @@ const sortedProjects = allProjects.sort((a, b) => b.data.date.valueOf() - a.data
 
   <Footer />
 </BaseLayout>
+
+<script>
+  import '../scripts/grade-compare.ts'
+</script>

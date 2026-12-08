@@ -1,0 +1,123 @@
+---
+interface Props {
+  gradedSrc: string
+  ungradedSrc: string
+  alt: string
+  layout: 'vertical' | 'horizontal'
+  fetchPriority?: 'high' | 'low' | 'auto'
+}
+
+const { gradedSrc, ungradedSrc, alt, layout, fetchPriority = 'auto' } = Astro.props
+const isVertical = layout === 'vertical'
+const aspectClass = isVertical ? 'aspect-[8.95/16]' : 'aspect-video'
+const loading = fetchPriority === 'high' ? 'eager' : 'lazy'
+const width = isVertical ? 895 : 1600
+const height = isVertical ? 1600 : 900
+---
+
+<div
+  data-grade-compare
+  class:list={[
+    'grade-compare relative w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 select-none touch-none isolate',
+    aspectClass
+  ]}
+  style="--split: 0px"
+  role="group"
+  aria-label="Compare ungraded and color-graded still. Drag the diagonal split to reveal either image."
+>
+  <img
+    src={ungradedSrc}
+    alt={alt}
+    class="absolute inset-0 h-full w-full object-cover pointer-events-none"
+    draggable="false"
+    decoding="async"
+    loading={loading}
+    fetchpriority={fetchPriority}
+    width={width}
+    height={height}
+  />
+  <img
+    src={gradedSrc}
+    alt=""
+    class="grade-compare-graded absolute inset-0 h-full w-full object-cover pointer-events-none"
+    draggable="false"
+    decoding="async"
+    loading={loading}
+    fetchpriority={fetchPriority}
+    width={width}
+    height={height}
+    aria-hidden="true"
+  />
+  <div
+    data-grade-compare-handle
+    class="grade-compare-handle pointer-events-none absolute left-1/2 top-1/2 z-10"
+    aria-hidden="true"
+  >
+    <span class="block h-full w-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.35)]"></span>
+    <span
+      class="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-zinc-950/55 text-white shadow-md backdrop-blur-sm"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12H4m16 0h-4M12 8V4m0 16v-4" />
+      </svg>
+    </span>
+  </div>
+  <div
+    data-grade-compare-slider
+    class="absolute inset-0 z-20 cursor-grab active:cursor-grabbing outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-400"
+    role="slider"
+    tabindex="0"
+    aria-label="Color grade comparison"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="50"
+    aria-valuetext="Equal split between ungraded and graded"
+  ></div>
+</div>
+
+<style>
+  .grade-compare {
+    contain: layout style paint;
+  }
+
+  .grade-compare-graded {
+    /* Graded on the upper-left side of a 45° diagonal; ungraded shows through on the bottom-right. */
+    -webkit-mask-image: linear-gradient(
+      135deg,
+      #000 0,
+      #000 calc(50% + var(--split, 0px)),
+      transparent calc(50% + var(--split, 0px))
+    );
+    mask-image: linear-gradient(
+      135deg,
+      #000 0,
+      #000 calc(50% + var(--split, 0px)),
+      transparent calc(50% + var(--split, 0px))
+    );
+  }
+
+  .grade-compare-handle {
+    width: 140%;
+    height: 2px;
+    transform: translate3d(
+        calc(var(--split, 0px) * 0.70710678),
+        calc(var(--split, 0px) * 0.70710678),
+        0
+      )
+      translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .grade-compare.is-dragging .grade-compare-graded {
+    will-change: mask-image, -webkit-mask-image;
+  }
+
+  .grade-compare.is-dragging .grade-compare-handle {
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grade-compare [data-grade-compare-slider] {
+      cursor: default;
+    }
+  }
+</style>

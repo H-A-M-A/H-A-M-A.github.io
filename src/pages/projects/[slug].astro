@@ -21,7 +21,8 @@ interface Props {
 const { project } = Astro.props
 const { Content } = await render(project)
 const bannerSrc = project.data.banner || project.data.image
-const embedUrl = project.data.video ? getVideoEmbedUrl(project.data.video) : null
+const videoUrl = project.data.video ? String(project.data.video) : null
+const embedUrl = videoUrl ? getVideoEmbedUrl(videoUrl) : null
 ---
 
 <BaseLayout title={`${project.data.title} | Post-production specialist`} description={project.data.description}>
@@ -100,10 +101,10 @@ const embedUrl = project.data.video ? getVideoEmbedUrl(project.data.video) : nul
         </div>
       )}
 
-      {!embedUrl && project.data.video && (
+      {!embedUrl && videoUrl && (
         <p class="mb-12">
           <a
-            href={project.data.video}
+            href={videoUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="font-medium"

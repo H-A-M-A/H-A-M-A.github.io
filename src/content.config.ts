@@ -19,7 +19,10 @@ const projects = defineCollection({
     role: z.string().optional(),
     video: z.url().optional(),
     image: z.string().optional(),
-    banner: z.string().optional()
+    banner: z.string().optional(),
+    gradedImage: z.string().optional(),
+    ungradedImage: z.string().optional(),
+    cardLayout: z.enum(['vertical', 'horizontal']).optional()
   })
 })
 
