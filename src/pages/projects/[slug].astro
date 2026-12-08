@@ -4,7 +4,8 @@ import type { CollectionEntry } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Header from '../../components/Header.astro'
 import Footer from '../../components/Footer.astro'
-import { getVideoEmbedUrl } from '../../lib/video'
+import YouTubeFacade from '../../components/YouTubeFacade.astro'
+import { getYouTubeVideoId } from '../../lib/video'
 
 export async function getStaticPaths () {
   const projects = await getCollection('projects')
@@ -20,9 +21,11 @@ interface Props {
 
 const { project } = Astro.props
 const { Content } = await render(project)
-const bannerSrc = project.data.banner || project.data.image
 const videoUrl = project.data.video ? String(project.data.video) : null
-const embedUrl = videoUrl ? getVideoEmbedUrl(videoUrl) : null
+const youtubeId = videoUrl ? getYouTubeVideoId(videoUrl) : null
+const bannerSrc = (!youtubeId && (project.data.banner || project.data.image))
+  ? (project.data.banner || project.data.image)
+  : null
 ---
 
 <BaseLayout title={`${project.data.title} | Post-production specialist`} description={project.data.description}>
@@ -51,7 +54,7 @@ const embedUrl = videoUrl ? getVideoEmbedUrl(videoUrl) : null
       )}
 
       <header class="mb-10">
-        <h1 class="text-3xl md:text-4xl lg:text-5xl mb-4">
+        <h1 class="text-3xl md:text-4xl lg:text-5xl leading-snug mb-4">
           {project.data.title}
         </h1>
         <p class="text-xl text-zinc-600 dark:text-zinc-400 mb-6">
@@ -88,20 +91,15 @@ const embedUrl = videoUrl ? getVideoEmbedUrl(videoUrl) : null
         </dl>
       </header>
 
-      {embedUrl && (
-        <div class="mb-12 aspect-video rounded-xl overflow-hidden bg-black shadow-lg">
-          <iframe
-            src={embedUrl}
-            title={`Video for ${project.data.title}`}
-            class="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
-        </div>
+      {youtubeId && videoUrl && (
+        <YouTubeFacade
+          url={videoUrl}
+          title={project.data.title}
+          layout={project.data.videoLayout}
+        />
       )}
 
-      {!embedUrl && videoUrl && (
+      {!youtubeId && videoUrl && (
         <p class="mb-12">
           <a
             href={videoUrl}
@@ -127,3 +125,7 @@ const embedUrl = videoUrl ? getVideoEmbedUrl(videoUrl) : null
 
   <Footer />
 </BaseLayout>
+
+<script>
+  import '../../scripts/youtube-facade.ts'
+</script>

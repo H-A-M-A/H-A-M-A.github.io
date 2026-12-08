@@ -58,7 +58,7 @@ npm run preview  # preview the production build
 
 Update [`src/content/pages/home.md`](src/content/pages/home.md):
 
-- **Frontmatter** — page title, hero heading/tagline/CTA, Cloudinary `heroImagePublicId` / `heroImageVersion` / `heroImageAlt`, section headings, contact email
+- **Frontmatter** — page title, hero heading/tagline/CTA, Cloudinary `heroImagePublicId` / `heroImageVersion` / `heroImageAlt`, section headings, contact email, resume link
 - **Body** — About section (Markdown paragraphs)
 
 Hero images are delivered via Cloudinary (`f_auto`, `q_auto`, responsive `srcset`) using **signed URLs** generated at build time. With Strict transformations enabled, unsigned transform URLs return `401` unless the browser `Referer` matches an allowed domain (often missing locally or with privacy tools).
@@ -103,9 +103,12 @@ Your write-up in Markdown...
 | `featured` | boolean | No | Default `false` |
 | `client` | string | No | Client name |
 | `role` | string | No | Your role on the piece |
-| `video` | URL | No | YouTube or Vimeo watch URL |
+| `video` | URL | No | YouTube or Vimeo watch URL (supports `watch?v=`, `youtu.be`, and `/shorts/`) |
+| `videoLayout` | `landscape` \| `portrait` | No | Embed aspect on the project page; defaults from URL (`/shorts/` → portrait) |
 | `image` | string | No | Card thumbnail path |
-| `banner` | string | No | Detail page banner path |
+| `banner` | string | No | Detail page banner path (skipped when `video` is set; YouTube click-to-play facade is used instead) |
+
+Project detail pages load a YouTube **thumbnail + play button** first; the iframe mounts only after the visitor clicks play (with `autoplay` + `playsinline` for mobile).
 
 ## Deployment (GitHub Pages)
 

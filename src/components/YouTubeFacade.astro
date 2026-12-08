@@ -1,0 +1,87 @@
+---
+import {
+  getVideoEmbedUrl,
+  getYouTubeThumbnailUrl,
+  getYouTubeVideoId,
+  isYouTubeShortsUrl
+} from '../lib/video'
+
+interface Props {
+  url: string
+  title: string
+  layout?: 'landscape' | 'portrait'
+}
+
+const { url, title, layout } = Astro.props
+
+const videoId = getYouTubeVideoId(url)
+const embedUrl = getVideoEmbedUrl(url, { autoplay: true, rel: false })
+const resolvedLayout = layout
+  ?? (isYouTubeShortsUrl(url) ? 'portrait' : 'landscape')
+const isPortrait = resolvedLayout === 'portrait'
+const thumbnailUrl = videoId
+  ? getYouTubeThumbnailUrl(videoId, isPortrait ? 'hq' : 'max')
+  : null
+
+if (!videoId || !embedUrl || !thumbnailUrl) {
+  throw new Error(`YouTubeFacade requires a valid YouTube URL (got: ${url})`)
+}
+
+const aspectClass = isPortrait ? 'aspect-[9/16]' : 'aspect-video'
+const shellClass = isPortrait ? 'max-w-sm mx-auto w-full' : 'w-full'
+---
+
+<div
+  class:list={['mb-12', shellClass]}
+  data-youtube-facade
+  data-embed-url={embedUrl}
+  data-video-title={title}
+>
+  <div
+    class:list={[
+      'relative overflow-hidden rounded-xl bg-black shadow-lg',
+      aspectClass
+    ]}
+    data-youtube-facade-media
+  >
+    <button
+      type="button"
+      class="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400"
+      aria-label={`Play video: ${title}`}
+      data-youtube-facade-trigger
+    >
+      <img
+        src={thumbnailUrl}
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        width={isPortrait ? 720 : 1280}
+        height={isPortrait ? 1280 : 720}
+      />
+      <span
+        class="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-zinc-950/70 text-white shadow-lg ring-1 ring-white/30 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
+        aria-hidden="true"
+      >
+        <svg class="ml-0.5 h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72L19 12 8 5.14z" />
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <noscript>
+    <p class="mt-4 text-center">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-accent-600 dark:text-accent-400"
+      >
+        Watch on YouTube: {title}
+      </a>
+    </p>
+  </noscript>
+
+  <p class="sr-only" aria-live="polite" data-youtube-facade-status></p>
+</div>

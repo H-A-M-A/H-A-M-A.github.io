@@ -13,6 +13,8 @@ aboutHeading: "About"
 contactHeading: "Contact"
 contactBlurb: "Open to collaborations and freelance edits."
 contactEmail: "cubamaxx@gmail.com"
+resumeHref: "/hany-mansour-resume.pdf"
+resumeLabel: "View resume"
 ---
 
 Post-production specialist with experience in editing, color grading, and audio mixing, working in DaVinci Resolve. Skilled at shaping raw footage into visual stories that hold attention. 

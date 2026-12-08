@@ -18,6 +18,7 @@ const projects = defineCollection({
     client: z.string().optional(),
     role: z.string().optional(),
     video: z.url().optional(),
+    videoLayout: z.enum(['landscape', 'portrait']).optional(),
     image: z.string().optional(),
     banner: z.string().optional(),
     gradedImage: z.string().optional(),
@@ -42,7 +43,9 @@ const pages = defineCollection({
     aboutHeading: z.string().default('About'),
     contactHeading: z.string().default('Contact'),
     contactBlurb: z.string(),
-    contactEmail: z.email()
+    contactEmail: z.email(),
+    resumeHref: z.string().default('/hany-mansour-resume.pdf'),
+    resumeLabel: z.string().default('View resume')
   })
 })
 
