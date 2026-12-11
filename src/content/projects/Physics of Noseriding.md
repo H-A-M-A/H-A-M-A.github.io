@@ -1,11 +1,11 @@
 ---
 title: "Physics of Noseriding, Episode 4: The Coandă Effect | Taksu Boards"
 description: "The Coandă Effect — locks the longboard in the pocket, giving you a longer and more stable noseride."
-tags: ["Noseriding", "Longboard", "Physics", "Education"]
+tags: []
 date: 2025-07-01
 featured: true
 client: "Taksu Boards"
-role: "Editor"
+role: "Editor, Colorist, Sound Designer"
 video: "https://www.youtube.com/watch?v=vIxvneXh7PY"
 videoLayout: "landscape"
 cardLayout: "horizontal"
