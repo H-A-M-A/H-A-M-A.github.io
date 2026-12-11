@@ -1,5 +1,5 @@
 ---
-title: "Longboard Surfboard Inlay Digital Balinese Art Painting | Taksu Boards"
+title: "Balinese Digital Art Surfboard Inlay"
 description: "Balinese culture is passed down through generations, adapting to changing times, embracing new tools to express its ancient wisdom, skill, and ever-present inspiration: the taksu."
 tags: ["Surfboard", "Digital Inlay", "Bali", "Shorts"]
 date: 2025-09-01
@@ -16,14 +16,12 @@ image: "https://res.cloudinary.com/r66ff/image/upload/v1796708543/hama/project1-
 
 ## Project overview
 
-Balinese culture is passed down through generations, adapting to changing times, embracing new tools to express its ancient wisdom, skill, and ever-present inspiration: the taksu.
+A small crew shoot created for vertical delivery. Filmed across three locations with varying lighting and weather conditions, the piece is edited to tell the story of how ancient Balinese culture is evolving and finding its way through digital formats, driven by a new generation.
 
-Artworks in the video by MNDT.ART and glassing by Made.
-
-All Taksu surfboards are highly customizable to meet the rider's expectations. Learn the meaning behind each design at [taksuboards.com/artists](https://taksuboards.com/artists).
 
 ## Approach
 
 - Vertical Short framed for social delivery
 - Process storytelling around digital Balinese art inlays
 - Credits and brand CTA woven into the cut
+- Graded in deep tones to reflect the spirit of the culture

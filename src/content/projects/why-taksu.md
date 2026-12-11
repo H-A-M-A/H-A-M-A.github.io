@@ -1,6 +1,6 @@
 ---
-title: "Why Taksu? | Taksu Boards"
-description: "Taksu is a unique Balinese word for an inner light needed to create something great — attained when intentions are pure."
+title: "Golden Hour Session"
+description: "Taksu Boards' vision of a sunset session."
 tags: ["Brand", "Bali", "Shorts"]
 date: 2025-08-01
 featured: true
@@ -15,17 +15,11 @@ image: "https://res.cloudinary.com/r66ff/image/upload/v1796708542/hama/project2-
 ---
 
 ## Project overview
-
-Why Taksu Boards? Taksu is a unique Balinese word given to an inner light that is needed to create something great, only to be attained when intentions are pure.
-
-The Balinese use this concept a lot in art, dance, music, and craft. It sparks at the intersection of inspiration and skill: the unseen essence that bridges the ordinary into the extraordinary, magnetic and powerful.
-
-Through our brand's concept and collaborations with local artists, we intend to spark curiosity to look outside of yourself and the familiar, to explore and learn from the world and culture that surrounds us here in Bali and beyond.
-
-All Taksu surfboards are highly customizable to meet the rider's expectations. Follow a simple guide to get the right board for you at [taksuboards.com](https://taksuboards.com).
+A 30-second reel told in three scenes, designed to bring a calm feeling to the audience. It follows the preparation for a sunset session, featuring Taksu Boards' gear and merchandise and leaving the viewer wanting to go surfing.
 
 ## Approach
 
-- Brand story cut for vertical Shorts
-- Clear explanation of the Taksu concept
+- Lifestyle & mood reel
+- Organic brand integration
 - Soft CTA toward board customization
+- Color-graded in soft, dreamy tones to elevate the warm sunset atmosphere.
