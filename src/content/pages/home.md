@@ -17,7 +17,7 @@ resumeHref: "/hany-mansour-resume.pdf"
 resumeLabel: "View resume"
 ---
 
-Post-production specialist with experience in editing, color grading, and audio mixing, working in DaVinci Resolve. Skilled at shaping raw footage into visual stories that hold attention. 
+Post-production specialist with experience in editing, color grading, and sound design, working in DaVinci Resolve. Skilled at shaping raw footage into visual stories that hold attention.
 
 As Co-Founder of <a href="https://taksuboards.com/" target="_blank" rel="noopener noreferrer">Taksu Boards</a>, I edit and grade the brand’s video content, backed by practical knowledge of camera systems, lighting, and audio capture. 
 
